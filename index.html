@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ação Solidária</title>
+<link rel="stylesheet" href="src/css/style.css">
+
+</head>
+
+
+<body>
+
+<header>
+  <h1>Ação Solidária – Doe Esperança</h1>
+  <span id="menu-toggle" onclick="toggleMenu()">☰</span>
+  <nav id="menu">
+    <a onclick="mostrarPagina('landing')">Sobre</a>
+    <a onclick="rolarPara('locais')">Locais</a>
+    <a onclick="rolarPara('pix')">Pix</a>
+    <a onclick="rolarPara('galeria')">Galeria</a>
+    <a onclick="rolarPara('depoimentos')">Depoimentos</a>
+    <a onclick="rolarPara('contato')">Contato</a>
+    <a onclick="mostrarPagina('admin')">Administrador</a>
+  </nav>
+</header>
+
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<div id="landing-page">
+  <!-- SOBRE -->
+  <section id="sobre">
+    <h2>Sobre a Campanha 🤝</h2>
+    <p>A <strong>Ação Solidária – Doe Esperança</strong> é uma iniciativa que visa arrecadar alimentos para auxiliar famílias em situação de vulnerabilidade social em nossa comunidade.</p>
+    <p>Organizada pelo <strong>curso de Informática do IFPB – Campus Guarabira</strong>, em parceria com a <strong>CLAI</strong>.</p>
+    <p>Mobilizamos alunos, servidores e sociedade para um gesto de solidariedade que transforma vidas.</p>
+    <p>A campanha acontece até <strong>30 de setembro</strong>. Participe!</p>
+  </section>
+
+  <!-- GALERIA -->
+<!-- GALERIA -->
+<section id="galeria">
+  <h2>Galeria de Imagens 📸 </h2>
+  <div class="carousel-container">
+    <button class="carousel-btn prev" onclick="moverSlide(-1)">❮</button>
+    <div class="carousel" id="carousel">
+      <div class="slide">
+        <img src="src/img/download (24).jpg" alt="Imagem 1">
+        <p>Crianças</p>
+      </div>
+      <div class="slide">
+        <img src="src/img/Over Camber _ Camber.jpg" alt="Imagem 2">
+        <p>que</p>
+      </div>
+      <div class="slide">
+        <img src="src/img/Autism Photos - Download Free High-Quality Pictures _ Freepik.jpg" alt="Imagem 3">
+        <p>precisam</p>
+      </div>
+      <div class="slide">
+        <img src="src/img/Autismo_ o que é, sintomas, graus (e teste online).jpg" alt="Imagem 4">
+        <p>da</p>
+      </div>
+      <div class="slide">
+        <img src="src/img/Autismo leve_ primeiros sinais e sintomas.jpg" alt="Imagem 5">
+        <p>sua AJUDA!</p>
+      </div>
+    </div>
+    <button class="carousel-btn next" onclick="moverSlide(1)">❯</button>
+    <div class="carousel-indicators" id="carousel-indicators"></div>
+  </div>
+</section>
+
+
+  <!-- IDEIA -->
+  <section id="ideia">
+    <h2>Nossa Ideia 🌟 </h2>
+    <p>A <strong>Ação Solidária</strong> nasceu com o objetivo de arrecadar alimentos e ajudar pessoas em situação de vulnerabilidade. 
+    Queremos mobilizar a comunidade, alunos e parceiros para fazer a diferença na vida de quem mais precisa.</p>
+    <p>Ao participar, você contribui para um gesto de solidariedade que transforma vidas e leva esperança a famílias que enfrentam dificuldades.</p>
+    <p>Venha conosco! Cada doação faz a diferença. Doe alimentos, compartilhe e ajude a espalhar solidariedade.</p>
+  </section>
+
+  <!-- LOCAIS -->
+<section id="locais">
+  <h2>Locais de Entrega 📍 </h2>
+  <p>Aqui você encontra todos os pontos onde pode levar suas doações. Escolha o local mais próximo ou mais conveniente e ajude a quem precisa!</p>
+  <div id="locais-publicos"></div>
+</section>
+
+  <!-- PIX -->
+<section id="pix">
+  <h2>Doação via Pix 💸</h2>
+  <p>Quer ajudar sem sair de casa? Doe qualquer valor via Pix. É rápido, seguro e prático!</p>
+  <div class="qr-code" id="public-qr">
+    <img src="" alt="QR Code">
+    <p><strong>Chave Pix:</strong> <span id="public-chave"></span></p>
+  </div>
+</section>
+
+  <!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <h2>Depoimentos 💌</h2>
+  <p>Leia histórias inspiradoras de quem já participou da Ação Solidária ou deixe seu próprio depoimento para motivar outras pessoas!</p>
+  <div id="depoimentos-list"></div>
+  <textarea id="novaDepoimento" placeholder="Escreva seu depoimento"></textarea>
+  <button class="btn" onclick="adicionarDepoimento()">Enviar</button>
+</section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <h2>Contato 📞</h2>
+    <p>📱 Instagram: <a href="https://instagram.com/suaturma" target="_blank">@suaturma</a></p>
+    <p>📲 WhatsApp: (83) 99999-9999</p>
+    <p>📧 Email: contato@ajudesolidario.com.br</p>
+  </section>
+
+  <footer>
+    © 2025 Ação Solidária – Desenvolvido por <strong>Victor Hugo Matias Salustino</strong>
+  </footer>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-screen">
+  <section id="admin-login" class="login-form">
+    <h2>Login de Administrador</h2>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Senha" />
+    <button class="btn" onclick="login()">Entrar</button>
+    <p id="login-error" style="color:red; display:none;">Email ou senha inválidos.</p>
+  </section>
+
+  <section id="admin-panel">
+    <h2>🔐 Painel do Administrador</h2>
+
+    <!-- PIX -->
+    <div class="admin-box">
+      <h3>Editar Chave Pix / Subir QR Code</h3>
+      <label>Nova chave Pix:</label>
+      <input type="text" id="novaPix" placeholder="ex: chave@pix.com.br" />
+      <button class="btn" onclick="atualizarPix()">Atualizar Pix</button>
+      <label>Ou subir QR Code:</label>
+      <input type="file" id="uploadQR" accept="image/*" onchange="subirImagemQR()">
+      <div class="qr-code">
+        <img id="admin-qr" src="" alt="QR Code Atual">
+        <p id="chave-admin"></p>
+      </div>
+      <p class="feedback" id="feedback-pix" style="display:none;">Pix atualizado com sucesso!</p>
+    </div>
+
+    <!-- CARROSSEL -->
+<div class="admin-box">
+  <h3>Gerenciar Carrossel</h3>
+  <input type="file" id="novaImagemSlide" accept="image/*" />
+  <input type="text" id="novoTextoSlide" placeholder="Texto do slide" />
+  <button class="btn" onclick="adicionarSlide()">Adicionar Slide</button>
+  <div id="editarSlides"></div>
+  <p class="feedback" id="feedback-slide" style="display:none;">Slide atualizado!</p>
+</div>
+
+    <!-- LOCAIS -->
+    <div class="admin-box">
+      <h3>Gerenciar Locais de Entrega</h3>
+      <input type="text" id="nomeLocal" placeholder="Nome" />
+      <input type="text" id="enderecoLocal" placeholder="Endereço" />
+      <input type="text" id="horarioLocal" placeholder="Horário" />
+      <button class="btn" onclick="adicionarLocal()">Adicionar</button>
+      <div id="editarLocais"></div>
+      <p class="feedback" id="feedback-local" style="display:none;">Local adicionado!</p>
+    </div>
+
+    <div>
+      <button class="btn logout" onclick="logout()">Sair</button>
+      <button class="btn" onclick="enviarParaLanding()">Enviar para Landing Page</button>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
