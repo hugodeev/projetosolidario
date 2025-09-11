@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="css/style.css">
+  <title>Ação Solidária</title>
+
+</head>
+
+<body>
+  <header>
+    <h1>Ação Solidária – Doe Esperança</h1>
+    <span id="menu-toggle" onclick="toggleMenu()">☰</span>
+    <nav id="menu">
+      <a onclick="mostrarPagina('landing')">Sobre</a>
+      <a onclick="rolarPara('locais')">Locais</a>
+      <a onclick="rolarPara('pix')">Pix</a>
+      <a onclick="rolarPara('galeria')">Galeria</a>
+      <a onclick="rolarPara('depoimentos')">Depoimentos</a>
+      <a onclick="rolarPara('contato')">Contato</a>
+      <a onclick="mostrarPagina('admin')">Administrador</a>
+    </nav>
+  </header>
+
+  <div id="overlay" onclick="toggleMenu()"></div>
+
+  <div id="landing-page">
+    <section id="sobre">
+      <h2>Sobre a Campanha 🤝</h2>
+      <p>A <strong>Ação Solidária – Doe Esperança</strong> visa arrecadar alimentos para famílias em vulnerabilidade social.</p>
+      <p>Organizada pelo <strong>curso de Informática do IFPB – Campus Guarabira</strong>, em parceria com a <strong>CLAI</strong>.</p>
+      <p>Campanha até <strong>17/18 de setembro</strong>. Participe!</p>
+    </section>
+
+    <section id="galeria">
+      <h2>Galeria 📸</h2>
+        <p>Nesta seção, você pode acompanhar os registros da campanha, desde a arrecadação de alimentos até as entregas feitas às famílias. Cada imagem conta uma história de solidariedade, união e transformação.</p>
+      <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="moverSlide(-1)">❮</button>
+        <div class="carousel" id="carousel"></div>
+        <button class="carousel-btn next" onclick="moverSlide(1)">❯</button>
+        <div class="carousel-indicators" id="carousel-indicators"></div>
+      </div>
+    </section>
+
+    <section id="locais">
+      <h2>Locais de Entrega 📍</h2>
+       <p>Confira os pontos de entrega disponíveis e escolha o local mais próximo para fazer sua doação. Garantimos que todos os alimentos arrecadados chegarão de forma segura às famílias que mais precisam.</p>
+      <div id="locais-publicos"></div>
+    </section>
+
+    <section id="pix">
+      <h2>Doação via Pix 💸</h2>
+      <p>Para facilitar a sua contribuição, disponibilizamos a opção de doação via Pix. Qualquer valor é bem-vindo e será destinado integralmente à compra de alimentos e suprimentos para as famílias beneficiadas.</p>
+      <div class="qr-code" id="public-qr">
+        <img src="" alt="QR Code para doação">
+        <p><strong>Chave Pix:</strong> <span id="public-chave"></span></p>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <h2>Depoimentos 💌</h2>
+        <p style="margin-bottom: 1rem;">Leia e compartilhe experiências inspiradoras de pessoas que participaram da campanha. Seus relatos ajudam a motivar mais pessoas a se engajarem e mostra o impacto positivo da solidariedade.</p>
+      <div id="depoimentos-list"></div>
+      <textarea id="novaDepoimento" placeholder="Escreva seu depoimento"></textarea>
+      <button class="btn" onclick="adicionarDepoimento()">Enviar</button>
+    </section>
+
+    <section id="contato">
+      <h2>Contato 📞</h2>
+       <p style="margin-bottom: 1rem;">Entre em contato conosco para tirar dúvidas, enviar sugestões ou participar de forma mais ativa na campanha. Estamos disponíveis pelo Instagram, WhatsApp e e-mail para atender todas as suas necessidades.</p>
+      <p>📱 Instagram: <a href="https://www.instagram.com/desinformaticos.p3/" target="_blank">@turmainformatica</a></p>
+      <p>📲 WhatsApp: (83) 99999-9999</p>
+      <p>📧 Email: ajudasolidaria@gmail.com</p>
+    </section>
+
+    <footer>© 2025 Ação Solidária – Desenvolvido por <strong>Victor Hugo Matias Salustino</strong></footer>
+  </div>
+
+  <div id="admin-screen" style="display: none;">
+    <section id="admin-login" class="login-form">
+      <h2>Login de Administrador</h2>
+        <p style="margin-bottom: 1rem;">Esta área é exclusiva para os administradores da campanha. Faça login para gerenciar doações, locais de entrega, slides da galeria e depoimentos, garantindo que todas as informações da campanha estejam atualizadas.</p>
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Senha" />
+      <button class="btn" onclick="login()">Entrar</button>
+      <p id="login-error" style="color:red; display:none;">Email ou senha inválidos.</p>
+    </section>
+
+    <section id="admin-panel" style="display: none;">
+      <h2>🔐 Painel do Administrador</h2>
+        <p style="margin-bottom: 1rem;">No painel de administração, é possível atualizar os dados do Pix, adicionar ou editar locais de entrega e gerenciar os slides da galeria. Tudo para manter a campanha organizada e transparente.</p>
+
+      <!-- Pix -->
+      <div class="admin-box">
+        <h3>Editar Pix</h3>
+        <input type="text" id="novaPix" placeholder="Chave Pix" />
+        <input type="file" id="uploadQR" accept="image/*" onchange="subirImagemQR()">
+        <div class="qr-code">
+          <img id="admin-qr" src="" alt="QR Code atual">
+          <p id="chave-admin"></p>
+        </div>
+        <button class="btn" onclick="atualizarPix()">Atualizar</button>
+        <p class="feedback" id="feedback-pix" style="display:none;">Pix atualizado com sucesso!</p>
+      </div>
+
+      <!-- Locais -->
+      <div class="admin-box">
+        <h3>Adicionar Local</h3>
+        <input type="text" id="nomeLocal" placeholder="Nome" />
+        <input type="text" id="enderecoLocal" placeholder="Endereço" />
+        <input type="text" id="horarioLocal" placeholder="Horário" />
+        <button class="btn" onclick="adicionarLocal()">Salvar</button>
+        <p class="feedback" id="feedback-local" style="display:none;">Local adicionado!</p>
+      </div>
+
+      <div class="admin-box" id="editarLocais"></div>
+
+      <!-- Slides -->
+      <div class="admin-box">
+        <h3>Adicionar Slide</h3>
+        <input type="file" id="novaImagemSlide" accept="image/*" />
+        <input type="text" id="novoTextoSlide" placeholder="Texto (opcional)" />
+        <button class="btn" onclick="adicionarSlide()">Salvar</button>
+        <p class="feedback" id="feedback-slide" style="display:none;">Slide adicionado!</p>
+      </div>
+
+      <div class="admin-box" id="editarSlides"></div>
+
+      <button class="btn logout" onclick="logout()">Sair</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

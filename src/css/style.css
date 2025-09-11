@@ -1,159 +1,365 @@
 
-/* ================= Geral ================= */
-body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f4f4; }
-header, footer { background-color: #4CAF50; color: white; text-align: center; padding: 15px; position: relative; }
-nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; cursor: pointer; }
-section { padding: 30px; max-width: 900px; margin: auto; }
-h2 { color: #4CAF50; }
-.local, .admin-box, .depoimento-box { background: white; padding: 15px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-.login-form { max-width: 400px; margin: 30px auto; background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-.login-form input, .admin-box input, #novaDepoimento { width: 100%; padding: 10px; margin: 10px 0; transition: background-color 0.3s; }
-textarea { width: 100%; padding: 10px; margin: 10px 0; }
-.btn { padding: 10px 20px; background-color: #4CAF50; border: none; color: white; cursor: pointer; margin-right: 5px; border-radius: 5px; transition: background 0.3s; }
-.btn:hover { background-color: #45a049; }
-.btn.logout { background-color: #f44336; }
-.btn.logout:hover { background-color: #d7372d; }
-.qr-code img { width: 150px; height: 150px; }
-#admin-login, #admin-panel, #admin-screen { display: none; }
-label { display: block; margin-top: 10px; }
-
-/* ================= Menu Mobile ================= */
-#menu-toggle { display: none; font-size: 28px; cursor: pointer; position: absolute; top: 15px; right: 20px; z-index: 1100; }
-#menu {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  background-color: #4CAF50;
-  position: fixed;
-  top: 0;
-  right: -250px;
-  height: 100%;
-  width: 250px;
-  padding-top: 60px;
-  box-shadow: -2px 0 5px rgba(0,0,0,0.3);
-  transition: right 0.3s ease;
-  z-index: 1000;
-}
-#menu.show { right: 0; }
-#menu a {
-  color: white;
-  padding: 10px 20px;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-#menu a:hover { background-color: rgba(255,255,255,0.2); }
-#overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease;
-  z-index: 900;
-}
-#overlay.show { opacity: 1; visibility: visible; }
-
-@media (max-width: 768px) { #menu-toggle { display: block; } }
-
-/* ================= Carrossel ================= */
-#galeria { margin-top: 0px; text-align: center; }
-/* ================= Carrossel Corrigido ================= */
-.carousel-container {
-  position: relative;
-  max-width: 500px;
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 10px;
+    /* Estilos gerais */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #2c3e50, #4a6491);
+      color: white;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      min-height: 1.8rem;
+    }
+    
+    #menu-toggle {
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      position: fixed;
+      top: 5px;
+      right: 20px;
+      color: #d2d3d5;
+      z-index: 102; /* acima do overlay (99) e menu (101) */
+      background:  #4a649100;
+      border-radius: 4px;
 }
 
-.carousel {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-}
-
-.carousel .slide {
-  flex: 0 0 100%; /* cada slide ocupa 100% da largura */
-  text-align: center;
-}
-
-.carousel img {
-  width: 100%;
-  border-radius: 10px;
-}
-
-.carousel p {
-  margin: 5px 0 10px;
-  font-size: 14px;
-  color: #333;
-}
-
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(0,0,0,0.5);
-  border: none;
-  color: white;
-  padding: 10px 15px;
-  cursor: pointer;
-  font-size: 24px;
-  z-index: 1;
-  border-radius: 5px;
-}
-
-.carousel-btn.prev { left: 10px; }
-.carousel-btn.next { right: 10px; }
-
-.carousel-indicators {
-  text-align:center; 
-  margin-top:10px; 
-}
-
-.carousel-indicators span {
-  display:inline-block;
-  width:12px; 
-  height:12px; 
-  background:#ccc; 
-  border-radius:50%; 
-  margin:0 5px; 
-  cursor:pointer; 
-}
-
-.carousel-indicators .active { background:#4CAF50; }
-
-
-/* ================= Feedback ================= */
-.feedback { color: green; font-weight: bold; margin-top: 10px; }
-
-/* ================= Header Animado ================= */
-header h1 {
-  display: inline-block;
-  white-space: nowrap;
-  border-right: 2px solid white;
-  overflow: hidden;
-  font-size: 18px;
-  animation: typing 15s steps(40, end) infinite, blink 0.75s step-end infinite;
-}
-
-/* ================= Versão Desktop ================= */
-@media (min-width: 769px) {
-  #menu { position: static; flex-direction: row; justify-content: center; gap: 0px; height: auto; width: auto; top: auto; right: auto; background: none; box-shadow: none; padding: 0; display: flex !important; }
-  #menu-toggle { display: none; }
-  #overlay { display: none; }
-}
-@media (min-width: 1024px) {
-  header h1 { font-size: 32px; border-right: 3px solid white; }
-  section { max-width: 1200px; padding: 50px; }
-  .carousel-container { max-width: 800px; }
-  .qr-code img { width: 200px; height: 200px; }
-}
-
-/* ================= Animações ================= */
-@keyframes typing { from { width: 0 } to { width: 100% } }
-@keyframes blink { 50% { border-color: transparent } }
-
+    
+    nav {
+      position: fixed;
+      top: 0;
+      right: -250px;
+      width: 250px;
+      height: 100vh;
+      background: white;
+      z-index: 101;
+      transition: right 0.3s ease;
+      padding-top: 3rem;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    }
+    
+    nav.show {
+      right: 0;
+    }
+    
+    nav a {
+      display: block;
+      padding: 1rem;
+      color: #2c3e50;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+    
+    nav a:hover {
+      background-color: #f0f5ff;
+    }
+    
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 99;
+      display: none;
+    }
+    
+    #overlay.show {
+      display: block;
+    }
+    
+    section {
+      padding: 2rem 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    section h2 {
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+    
+    /* Carrossel */
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .slide {
+      min-width: 100%;
+      position: relative;
+    }
+    
+    .slide img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .slide p {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 1rem;
+      margin: 0;
+    }
+    
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 1rem;
+      cursor: pointer;
+      font-size: 1.5rem;
+      z-index: 10;
+    }
+    
+    .carousel-btn:hover {
+      background: rgba(0,0,0,0.7);
+    }
+    
+    .carousel-btn.prev {
+      left: 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .carousel-btn.next {
+      right: 0;
+      border-radius: 8px 0 0 8px;
+    }
+    
+    .carousel-indicators {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .carousel-indicators span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+    }
+    
+    .carousel-indicators span.active {
+      background: white;
+    }
+    
+    /* Locais */
+    .local {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      margin-top: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .local h3 {
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Pix */
+    .qr-code {
+      text-align: center;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .qr-code img {
+      max-width: 200px;
+      margin-bottom: 1rem;
+      border: 1px solid #eee;
+      padding: 0.5rem;
+    }
+    
+    /* Depoimentos */
+    .depoimento-box {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    
+    .depoimento-box p {
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    
+    #novaDepoimento {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    /* Contato */
+    #contato {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    #contato a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    
+    #contato a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Formulários */
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    .btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    
+    .btn:hover {
+      background: #2980b9;
+    }
+    
+    .btn.logout {
+      background: #e74c3c;
+    }
+    
+    .btn.logout:hover {
+      background: #c0392b;
+    }
+    
+    /* Admin */
+    .login-form, #admin-panel {
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 2rem auto;
+    }
+    
+    .admin-box {
+      border: 1px solid #eee;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+    }
+    
+    .admin-box h3 {
+      margin-bottom: 1rem;
+      color: #2c3e50;
+    }
+    
+    .slide-admin-box {
+      border: 1px solid #eee;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .slide-admin-box img {
+      max-width: 100px;
+      border-radius: 4px;
+    }
+    
+    .feedback {
+      color: #27ae60;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #2c3e50;
+      color: white;
+      margin-top: 2rem;
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.2rem;
+      }
+      
+      .slide img {
+        height: 300px;
+      }
+      
+      .carousel-btn {
+        padding: 0.5rem;
+        font-size: 1.2rem;
+      }
+    }
